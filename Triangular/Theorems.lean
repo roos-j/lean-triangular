@@ -10,6 +10,7 @@ public import Mathlib.Analysis.Distribution.SchwartzSpace.Basic
 public import Mathlib.MeasureTheory.Function.LpSeminorm.Defs
 
 import Triangular.Auto.Carleson
+import Triangular.Auto.OffDiagonal.FullHolder
 
 /-!
 # Boundedness of the triangular Hilbert transform and Carleson's theorem
@@ -35,6 +36,10 @@ theorem triangular_ht_bound :
 theorem classical_carleson (f : ℝ → ℂ) (hf : Continuous f) (hper : Periodic f 1) :
     ∀ᵐ x, Tendsto (fun N ↦ fourierPartialSum f N x) atTop (𝓝 (f x)) :=
   Auto.classical_carleson f hf hper
+
+/-- The dyadic triangular Hilbert form obeys the full Hölder-range estimate. -/
+theorem dyadic_triangular_ht_Lp_bound : DyadicTriangularHtLpBound :=
+  TimeFrequency.DyadicTriangularHilbert.fullHolderEstimate_of_finite
 
 end Triangular
 

@@ -2706,48 +2706,48 @@ theorem cyc_cube_le (hD0 : D0.IsHermitian) (hD1 : D1.IsHermitian) (hD2 : D2.IsHe
     rw [cycP2, blk3_conjTranspose]; simp
   have hP0P : blk3 (cycP0 (ι := ι)) * blk3 cycP0 = blk3 cycP0 := by
     rw [← blk3_mul]; congr 1
-    ext v w; fin_cases v <;> fin_cases w <;> simp [cycP0, Matrix.mul_apply, Fin.sum_univ_three]
+    ext1 v w; fin_cases v <;> fin_cases w <;> simp [cycP0, Matrix.mul_apply, Fin.sum_univ_three]
   have hP1P : blk3 (cycP1 (ι := ι)) * blk3 cycP1 = blk3 cycP1 := by
     rw [← blk3_mul]; congr 1
-    ext v w; fin_cases v <;> fin_cases w <;> simp [cycP1, Matrix.mul_apply, Fin.sum_univ_three]
+    ext1 v w; fin_cases v <;> fin_cases w <;> simp [cycP1, Matrix.mul_apply, Fin.sum_univ_three]
   have hP2P : blk3 (cycP2 (ι := ι)) * blk3 cycP2 = blk3 cycP2 := by
     rw [← blk3_mul]; congr 1
-    ext v w; fin_cases v <;> fin_cases w <;> simp [cycP2, Matrix.mul_apply, Fin.sum_univ_three]
+    ext1 v w; fin_cases v <;> fin_cases w <;> simp [cycP2, Matrix.mul_apply, Fin.sum_univ_three]
   have hT0 : M * blk3 cycP0 * M =
       emb2 (ι := ι) 1 2 * ((rowMat W0 W2)ᴴ * rowMat W0 W2) * (emb2 (ι := ι) 1 2)ᴴ := by
     rw [rowMat_gram, emb2_conj_fromBlocks₁₂, ← blk3_mul, ← blk3_mul]
     congr 1
-    ext v w; fin_cases v <;> fin_cases w <;>
+    ext1 v w; fin_cases v <;> fin_cases w <;>
       simp [cycMb, cycP0, Matrix.mul_apply, Fin.sum_univ_three]
   have hK0 : M * blk3 cycP0 * D * M =
       emb2 (ι := ι) 1 2 * ((rowMat W0 W2)ᴴ * D0 * rowMat W0 W2) * (emb2 (ι := ι) 1 2)ᴴ := by
     rw [rowMat_insert, emb2_conj_fromBlocks₁₂, ← blk3_mul, ← blk3_mul, ← blk3_mul]
     congr 1
-    ext v w; fin_cases v <;> fin_cases w <;>
+    ext1 v w; fin_cases v <;> fin_cases w <;>
       simp [cycMb, cycP0, cycDb, Matrix.mul_apply, Fin.sum_univ_three, Matrix.mul_assoc]
   have hT1 : M * blk3 cycP1 * M =
       emb2 (ι := ι) 2 0 * ((rowMat W1 W0)ᴴ * rowMat W1 W0) * (emb2 (ι := ι) 2 0)ᴴ := by
     rw [rowMat_gram, emb2_conj_fromBlocks₂₀, ← blk3_mul, ← blk3_mul]
     congr 1
-    ext v w; fin_cases v <;> fin_cases w <;>
+    ext1 v w; fin_cases v <;> fin_cases w <;>
       simp [cycMb, cycP1, Matrix.mul_apply, Fin.sum_univ_three]
   have hK1 : M * blk3 cycP1 * D * M =
       emb2 (ι := ι) 2 0 * ((rowMat W1 W0)ᴴ * D1 * rowMat W1 W0) * (emb2 (ι := ι) 2 0)ᴴ := by
     rw [rowMat_insert, emb2_conj_fromBlocks₂₀, ← blk3_mul, ← blk3_mul, ← blk3_mul]
     congr 1
-    ext v w; fin_cases v <;> fin_cases w <;>
+    ext1 v w; fin_cases v <;> fin_cases w <;>
       simp [cycMb, cycP1, cycDb, Matrix.mul_apply, Fin.sum_univ_three, Matrix.mul_assoc]
   have hT2 : M * blk3 cycP2 * M =
       emb2 (ι := ι) 0 1 * ((rowMat W2 W1)ᴴ * rowMat W2 W1) * (emb2 (ι := ι) 0 1)ᴴ := by
     rw [rowMat_gram, emb2_conj_fromBlocks₀₁, ← blk3_mul, ← blk3_mul]
     congr 1
-    ext v w; fin_cases v <;> fin_cases w <;>
+    ext1 v w; fin_cases v <;> fin_cases w <;>
       simp [cycMb, cycP2, Matrix.mul_apply, Fin.sum_univ_three]
   have hK2 : M * blk3 cycP2 * D * M =
       emb2 (ι := ι) 0 1 * ((rowMat W2 W1)ᴴ * D2 * rowMat W2 W1) * (emb2 (ι := ι) 0 1)ᴴ := by
     rw [rowMat_insert, emb2_conj_fromBlocks₀₁, ← blk3_mul, ← blk3_mul, ← blk3_mul]
     congr 1
-    ext v w; fin_cases v <;> fin_cases w <;>
+    ext1 v w; fin_cases v <;> fin_cases w <;>
       simp [cycMb, cycP2, cycDb, Matrix.mul_apply, Fin.sum_univ_three, Matrix.mul_assoc]
   have hc : ∀ (P : Matrix (Fin 3) (Fin 3) (Matrix ι ι ℂ)) (p r : Fin 3) (hpr : p ≠ r) (W V Dv :
       Matrix ι ι ℂ), (blk3 P)ᴴ = blk3 P → blk3 P * blk3 P = blk3 P →
@@ -4961,9 +4961,9 @@ theorem continuousOn_family (hα : ∀ k, 0 < α k) {η : ℝ} (hη : 0 < η) (v
     ContinuousOn (fun z : ℝ × (Fin 3 → ℝ) => Hd.Z z.2 (sig α z.1) η v) S := by
   intro S
   have hp : Continuous fun x : S => (x : ℝ × (Fin 3 → ℝ)).2 := continuous_snd.comp
-      continuous_subtype_val
+      continuous_subtypeVal
   have hσ : Continuous fun x : S => sig α (x : ℝ × (Fin 3 → ℝ)).1 :=
-    continuous_pi fun k => continuous_const.mul (continuous_fst.comp continuous_subtype_val)
+    continuous_pi fun k => continuous_const.mul (continuous_fst.comp continuous_subtypeVal)
   have hpos : ∀ (x : S) k, 0 < sig α (x : ℝ × (Fin 3 → ℝ)).1 k := fun x k =>
     mul_pos (hα k) x.2.1
   obtain ⟨c1, c2, c3, c4, c5, c6, c7, c8, c9, c10, c11⟩ :=
@@ -7191,10 +7191,10 @@ theorem heatTrace_bound {ι : Type*} [Fintype ι] [DecidableEq ι]
       (fun _ _ => zero_le) (Finset.mem_univ v)
   calc ‖((1 / s : ℝ) : ℂ) * ∫ q : Fin 2 → ℝ, Hd.baseTrace 3 (planePt q) s‖ₑ
       = ENNReal.ofReal (1 / s) * ‖∫ q : Fin 2 → ℝ, Hd.baseTrace 3 (planePt q) s‖ₑ := by
-        rw [enorm_mul, ← ofReal_norm (((1 / s : ℝ) : ℂ)), Complex.norm_real,
+        rw [eNorm_mul, ← ofReal_norm (((1 / s : ℝ) : ℂ)), Complex.norm_real,
           Real.norm_eq_abs, abs_of_pos (by positivity)]
     _ ≤ ENNReal.ofReal (1 / s) * ∫⁻ q : Fin 2 → ℝ, ‖Hd.baseTrace 3 (planePt q) s‖ₑ :=
-        mul_le_mul' le_rfl (enorm_integral_le_lintegral_enorm _)
+        mul_le_mul' le_rfl (eNorm_integral_le_lintegral_eNorm _)
     _ ≤ ENNReal.ofReal (1 / s) * ∫⁻ q : Fin 2 → ℝ, ENNReal.ofReal (5 / 3 * constD) *
         ∑ v, ENNReal.ofReal (constA ^ 2 * s) * ∫⁻ d, ENNReal.ofReal (gaussian (1 / 10 * s) d) *
           Φ v (Function.update (planePt q) v (planePt q v + d)) :=
@@ -7244,7 +7244,7 @@ lemma gridGaussianForm_eq {ι : Type*} [Fintype ι] [DecidableEq ι]
     intro i j k
     apply Integrable.const_mul
     exact (((continuousOn_kernIntegrand 3 _).mono
-      (fun s hs => ha.trans_le hs.1)).integrableOn_Icc.mono_set
+      (fun s (hs : s ∈ Set.Icc a b) => ha.trans_le hs.1)).integrableOn_Icc.mono_set
         Set.Ioc_subset_Icc_self).ofReal
   have hpt : ∀ s ∈ Set.Ioc a b,
       ((1 / s : ℝ) : ℂ) * (∫ q : Fin 2 → ℝ, Hd.baseTrace 3 (planePt q) s) =
@@ -7303,7 +7303,7 @@ theorem gridGaussianForm_cubic_bound {ι : Type*} [Fintype ι] [DecidableEq ι]
   have hb : ENNReal.ofReal ‖gridGaussianForm Hd a b‖ ≤
       ENNReal.ofReal c * ∑ _v : Fin 3, ENNReal.ofReal B := by
     rw [ofReal_norm, gridGaussianForm_eq Hd hh ha0 hab]
-    refine (enorm_integral_le_lintegral_enorm _).trans ?_
+    refine (eNorm_integral_le_lintegral_eNorm _).trans ?_
     calc
       ∫⁻ s in Set.Ioc a b,
           ‖((1 / s : ℝ) : ℂ) * ∫ q : Fin 2 → ℝ, Hd.baseTrace 3 (planePt q) s‖ₑ ≤
@@ -8015,7 +8015,7 @@ theorem triangular_schwartz_bounds (F : SchwartzMap (ℝ × ℝ) ℂ) :
     change ‖F p‖ ≤ A + B + D
     linarith
   refine ⟨M, ?_, hsize, ?_⟩
-  · apply lipschitzWith_of_nnnorm_fderiv_le F.differentiable
+  · apply lipschitzWith_of_nnNorm_fderiv_le F.differentiable
     intro p
     have h := (SchwartzMap.fderivCLM ℝ (ℝ × ℝ) ℂ F).norm_le_seminorm ℝ p
     change ‖fderiv ℝ F p‖ ≤ D at h

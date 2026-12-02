@@ -527,7 +527,7 @@ lemma eLpNorm_toReal_le_of_strip {f : ℝ × ℝ → ℂ} {a : ℝ → ℝ} {r c
   swap
   · rw [eLpNorm_of_not_aestronglyMeasurable hm, ENNReal.toReal_top]
     positivity
-  rw [eLpNorm_eq_lintegral_rpow_enorm_toReal (by norm_num) (by norm_num) hm]
+  rw [eLpNorm_eq_lintegral_rpow_eNorm_toReal (by norm_num) (by norm_num) hm]
   have h3 : (3 : ℝ≥0∞).toReal = 3 := by norm_num
   rw [h3, ← ENNReal.toReal_rpow]
   gcongr
@@ -555,7 +555,7 @@ lemma eLpNorm_carlesonF₁_le {g : ℝ → ℂ} {L B : ℝ} (hB : 0 ≤ B) (hgB 
   have hfin : volume K ≠ (⊤ : ℝ≥0∞) := (isCompact_carlesonBox L).measure_lt_top.ne
   calc (eLpNorm (carlesonF₁ g) 3 volume).toReal
       ≤ (‖(B : ℂ)‖ₑ * volume K ^ (1 / (3 : ℝ≥0∞).toReal)).toReal :=
-        ENNReal.toReal_mono (ENNReal.mul_ne_top enorm_ne_top
+        ENNReal.toReal_mono (ENNReal.mul_ne_top eNorm_ne_top
           (ENNReal.rpow_ne_top_of_nonneg (by positivity) hfin))
           (hle.trans (eLpNorm_indicator_const_le _ 3
             (isCompact_carlesonBox L).isClosed.measurableSet.nullMeasurableSet))
@@ -864,12 +864,12 @@ lemma dirichletKernel_mul_sin (N : ℕ) (s : ℝ) :
     rw [← Complex.exp_add, ← add_mul, ← Complex.ofReal_add, add_neg_cancel, Complex.ofReal_zero,
       zero_mul, Complex.exp_zero]
   have hu : ∀ m : ℕ, Complex.exp ((m * (π * s) : ℝ) * Complex.I) = u ^ m := fun m => by
-    rw [← Complex.exp_nat_mul]
+    rw [← Complex.exp_natCast_mul]
     congr 1
     push_cast
     ring
   have hv : ∀ m : ℕ, Complex.exp ((-(m * (π * s)) : ℝ) * Complex.I) = v ^ m := fun m => by
-    rw [← Complex.exp_nat_mul]
+    rw [← Complex.exp_natCast_mul]
     congr 1
     push_cast
     ring
@@ -1354,7 +1354,7 @@ theorem carleson_maximal (R : ℝ) : ∃ K : ℝ, 0 ≤ K ∧ ∀ (h : ℝ → �
     have hQm : MeasurableSet (Q j) := measurableSet_Icc.inter
       (measurableSet_le measurable_const (Complex.measurable_re.comp (hzm.const_mul _)))
     have hfin : volume (Q j) ≠ ⊤ :=
-      ((measure_mono fun x hx => hx.1).trans_lt (by simp [Real.volume_Icc])).ne
+      ((measure_mono (show Q j ⊆ Icc (-R) R from fun _ hx => hx.1)).trans_lt (by simp [Real.volume_Icc])).ne
     have hform := hK (Q j) ν h R (M n) B hQm (fun x hx => hx.1) hνm hνV hh hB hhz
     rw [carlesonForm_indicator hQm hh hνm hB hνV hfin] at hform
     have hzi : IntegrableOn z (Q j) :=
